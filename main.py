@@ -23,6 +23,9 @@ client = MongoClient(os.environ["MONGO_URI"])
 # db = client["ISIS*******"]
 db = client["ISIS2304A29202610"]
 
+def serialize(doc):
+    doc["_id"] = str(doc["_id"])
+    return doc
 
 @app.get("/")
 def inicio():
@@ -63,7 +66,3 @@ def post_evento(bar_id: int, datos: dict):
 # TODO: implementar POST /bares/{bar_id}/eventos  
 # Debe insertar el evento en la colección 'eventos'
 # Recuerde agregar bar_id y fecha_creacion al documento antes de insertar
-
-def serialize(doc):
-    doc["_id"] = str(doc["_id"])
-    return doc
